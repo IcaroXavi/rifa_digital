@@ -31,17 +31,14 @@ public class LoginController {
     return "redirect:/login";
   }
 
-    @GetMapping("/rifa")
-    public String abrirRifa() {
-        return "rifa"; 
-    }
-
   @PostMapping("/logar")
   public String loginUsuario(Usuario usuario, Model model, HttpServletResponse response) {
     Usuario user = this.ur.autenticar(usuario.getEmail(), usuario.getSenha());
     if (user != null) {
       try {
-        CookieService.setCookie(response, "usuarioID", String.valueOf(user.getId()), 60);
+        CookieService.setCookie(response, "usuarioID", String.valueOf(user.getId()), 3600);
+        CookieService.setCookie(response, "usuarioNome", user.getNome(), 3600);
+
       } catch (java.io.UnsupportedEncodingException e) {
         model.addAttribute("error", "Erro ao criar cookie de autenticação.");
         return "login";
